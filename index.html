@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АнтиГололёд Хабаровск — Подбор противогололёдных реагентов</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #eff6ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --alt-bg: #eff6ff;
+      --alt-border: #3b82f6;
+      --alt-text: #1e3a8a;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --radius: 12px;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 20px 60px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 38px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      max-width: 760px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 700px;
+      margin-bottom: 24px;
+    }
+
+    .btn-cta {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .btn-cta:hover {
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Form & Calc */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .calc-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.55rem;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Result boxes */
+    .res-box {
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border-left: 5px solid;
+    }
+
+    .res-main {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .res-alt {
+      background: var(--alt-bg);
+      border-color: var(--alt-border);
+      color: var(--alt-text);
+    }
+
+    .res-avoid {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .res-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .res-pack {
+      background: #f8fafc;
+      border-color: #64748b;
+      color: #1e293b;
+    }
+
+    .res-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .res-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .res-desc {
+      font-size: 0.92rem;
+      opacity: 0.95;
+    }
+
+    .disclaimer {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    /* Catalog & Filters */
+    .presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .presets-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .preset-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .preset-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .filters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .filters-grid label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .filters-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #e2e8f0;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .reagent-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge-temp {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-eco {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .reagent-card h4 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .reagent-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .reagent-list {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      padding-left: 18px;
+    }
+
+    .reagent-list li {
+      margin-bottom: 4px;
+    }
+
+    .pack-footer {
+      font-size: 0.83rem;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+      border: 1px solid #e2e8f0;
+    }
+
+    .info-list {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .info-list li {
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="logo" onclick="showSection('home')">❄ АнтиГололёд Хабаровск</div>
+    <nav class="nav-links">
+      <button class="nav-btn active" data-target="home" onclick="showSection('home')">Главная</button>
+      <button class="nav-btn" data-target="calc" onclick="showSection('calc')">Подбор реагента</button>
+      <button class="nav-btn" data-target="catalog" onclick="showSection('catalog')">Справочник и каталог</button>
+      <button class="nav-btn" data-target="safety" onclick="showSection('safety')">Памятка пешеходам</button>
+      <button class="nav-btn" data-target="about" onclick="showSection('about')">О проекте</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ГЛАВНАЯ -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <div class="hero-badge">Учебный проект • Группа 24 • Хабаровск, 2026</div>
+      <h1>Умный подбор противогололёдных реагентов под погодные условия</h1>
+      <p>Зимой реагенты часто выбирают «на глаз»: сыплют техническую соль в −25 °C, когда она не работает, или портят ею тротуарную плитку и газоны. Введите параметры объекта и погоды — сайт подскажет оптимальный состав за 5 секунд.</p>
+      <button class="btn-cta" onclick="showSection('calc')">Подобрать реагент →</button>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>🌡 Учёт климата Хабаровска</h3>
+        <p>Алгоритм учитывает как резкие переходы через 0 °C в ноябре и марте, так и январские морозы около −20 °C и ниже.</p>
+      </div>
+      <div class="card">
+        <h3>🏢 Для УК, ТСЖ и подрядчиков</h3>
+        <p>Понятный инструмент без сложных нормативных формулировок. Помогает экономить бюджет, выбирать тару и избегать повторных обработок.</p>
+      </div>
+      <div class="card">
+        <h3>🌱 Защита покрытий и экологии</h3>
+        <p>Подбор учитывает тип покрытия (асфальт, плитка, лестницы), требования к сцеплению и близость зелёных насаждений и животных.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Как работает сервис?</h3>
+      <ol class="info-list">
+        <li>Вы указываете температуру, влажность, вид осадков, тип объекта, требования к сцеплению/плавлению и приоритет.</li>
+        <li>Система сверяет условия с базой рабочих диапазонов реагентов (на основе ГОСТ 33387-2015 и справочных данных).</li>
+        <li>Вы получаете <strong>основной реагент</strong>, <strong>безопасную альтернативу</strong>, <strong>рекомендацию по фасовке</strong> и список материалов, <strong>которых лучше избегать</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ПОДБОР РЕАГЕНТА -->
+  <section id="calc" class="section">
+    <h2 style="margin-bottom: 6px;">Подбор противогололёдного материала</h2>
+    <p style="color: var(--muted); margin-bottom: 20px;">Заполните условия на объекте, чтобы получить точную рекомендацию.</p>
+
+    <div class="calc-layout">
+      <div class="card">
+        <div class="form-group">
+          <label for="tempInput">Температура воздуха и льда (°C)</label>
+          <input type="number" id="tempInput" value="-8" min="-50" max="10" step="1">
+          <span class="form-hint">Например: −3 при оттепели в марте, −22 в январский мороз</span>
+        </div>
+
+        <div class="form-group">
+          <label for="humidityInput">Влажность и погодные условия</label>
+          <select id="humidityInput">
+            <option value="normal">Умеренная влажность / стандартная зима</option>
+            <option value="high">Высокая влажность / мокрый снег / туман</option>
+            <option value="dry">Сухой мороз / низкая влажность</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="precipInput">Вид осадков и состояние поверхности</label>
+          <select id="precipInput">
+            <option value="ice">Тонкая ледяная корка / гололёд</option>
+            <option value="packed">Снежный накат</option>
+            <option value="snow">Свежий рыхлый снег</option>
+            <option value="freezing_rain">Ледяной дождь / переход через 0 °C</option>
+            <option value="prevent">Профилактика перед снегопадом</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="actionReqInput">Требования к сцеплению и плавлению</label>
+          <select id="actionReqInput">
+            <option value="combo">Комбинированный эффект (и сцепление, и плавление)</option>
+            <option value="melt">Полное плавление льда до чистого покрытия</option>
+            <option value="grip">Мгновенное сцепление (абразив, без луж)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="objectInput">Место применения (тип объекта)</label>
+          <select id="objectInput">
+            <option value="sidewalk">Тротуар / пешеходная дорожка</option>
+            <option value="road">Автомобильная дорога / трасса</option>
+            <option value="yard">Дворовая территория / парковка</option>
+            <option value="stairs">Лестницы / крыльцо / пандус</option>
+            <option value="park">Парковая зона / выгул животных</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="surfaceInput">Состояние и тип покрытия</label>
+          <select id="surfaceInput">
+            <option value="asphalt">Асфальтобетон (нормальное состояние)</option>
+            <option value="tile">Тротуарная плитка / брусчатка</option>
+            <option value="concrete">Бетон / свежий бетон (до 1 года)</option>
+            <option value="stone">Натуральный камень / гранит</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="priorityInput">Главный приоритет</label>
+          <select id="priorityInput">
+            <option value="balanced">Сбалансированный вариант</option>
+            <option value="price">Минимальная цена</option>
+            <option value="eco">Экология, защита коммуникаций, обуви и плитки</option>
+            <option value="speed">Максимальная скорость действия</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="ecoCheck">
+            <span><strong>Экология и коммуникации рядом:</strong> есть газоны, деревья, водоёмы, открытые ливнёвки или металлические конструкции</span>
+          </label>
+        </div>
+
+        <button class="btn-submit" onclick="calculateReagent()">Рассчитать рекомендацию</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 14px;">Результат подбора:</h3>
+
+        <div class="res-box res-main">
+          <div class="res-title">✅ Основной рекомендуемый вариант</div>
+          <div class="res-value" id="resMainTitle">Нажмите «Рассчитать рекомендацию»</div>
+          <div class="res-desc" id="resMainDesc">Заполните параметры слева, чтобы получить подбор состава под ваши условия.</div>
+        </div>
+
+        <div class="res-box res-alt">
+          <div class="res-title">🔄 Альтернативное решение</div>
+          <div class="res-value" id="resAltTitle">—</div>
+          <div class="res-desc" id="resAltDesc">—</div>
+        </div>
+
+        <div class="res-box res-avoid">
+          <div class="res-title">⛔ Чего лучше избегать</div>
+          <div class="res-value" id="resAvoidTitle">—</div>
+          <div class="res-desc" id="resAvoidDesc">—</div>
+        </div>
+
+        <div class="res-box res-pack">
+          <div class="res-title">📦 Рекомендуемая фасовка и формат (справочно)</div>
+          <div class="res-desc" id="resPackDesc">—</div>
+        </div>
+
+        <div class="res-box res-warn">
+          <div class="res-title">⚠ Технологические рекомендации и предупреждения</div>
+          <div class="res-desc" id="resWarnDesc">—</div>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Важно:</strong> Результат носит информационно-рекомендательный характер и не заменяет регламент зимнего содержания дорог. Перед применением сверьте дозировку с паспортом производителя и требованиями ГОСТ.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СПРАВОЧНИК И КАТАЛОГ С ФИЛЬТРАМИ -->
+  <section id="catalog" class="section">
+    <h2 style="margin-bottom: 6px;">Справочник и каталог противогололёдных материалов</h2>
+    <p style="color: var(--muted); margin-bottom: 18px;">Используйте быстрые теги или фильтры по составу, температуре, форме выпуска и фасовке.</p>
+
+    <!-- Быстрые теги (пресеты) -->
+    <div class="presets-bar">
+      <span class="presets-label">Быстрые теги:</span>
+      <button class="preset-chip" data-preset="tile" onclick="applyPreset('tile')">Для тротуарной плитки</button>
+      <button class="preset-chip" data-preset="animals" onclick="applyPreset('animals')">Безопасно для животных</button>
+      <button class="preset-chip" data-preset="frost30" onclick="applyPreset('frost30')">В сильный мороз (до −30 °C)</button>
+      <button class="preset-chip" data-preset="b2b" onclick="applyPreset('b2b')">Для УК и оптовиков</button>
+      <button class="preset-chip" data-preset="grip" onclick="applyPreset('grip')">Мгновенное сцепление</button>
+    </div>
+
+    <!-- Панель фильтров -->
+    <div class="filters-panel">
+      <div class="filters-grid">
+        <div>
+          <label for="fPrinciple">1. Принцип действия</label>
+          <select id="fPrinciple" onchange="filterCatalog()">
+            <option value="all">Все типы</option>
+            <option value="chemical">Химические (плавят лёд)</option>
+            <option value="friction">Фрикционные / абразивные</option>
+            <option value="combined">Комбинированные</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fTemp">2. Мин. рабочая температура</label>
+          <select id="fTemp" onchange="filterCatalog()">
+            <option value="all">Любая температура</option>
+            <option value="-15">До −15 °C (базовые)</option>
+            <option value="-25">До −20 °C / −25 °C</option>
+            <option value="-30">До −30 °C / −35 °C и ниже</option>
+            <option value="any">Любой мороз (не плавят)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fState">3. Агрегатное состояние</label>
+          <select id="fState" onchange="filterCatalog()">
+            <option value="all">Любая форма выпуска</option>
+            <option value="solid">Твёрдые (гранулы, кристаллы, крошка)</option>
+            <option value="liquid">Жидкие (растворы / рассолы)</option>
+            <option value="wetted">Увлажнённые (смоченная соль)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fPlace">4. Место применения и покрытие</label>
+          <select id="fPlace" onchange="filterCatalog()">
+            <option value="all">Все объекты</option>
+            <option value="roads">Автомобильные дороги и трассы</option>
+            <option value="sidewalks">Тротуары, дворы и парковки</option>
+            <option value="tile">Плитка, брусчатка и бетон</option>
+            <option value="parks">Парки и зоны с животными</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fComponent">5. Действующий компонент</label>
+          <select id="fComponent" onchange="filterCatalog()">
+            <option value="all">Все компоненты</option>
+            <option value="nacl">Хлорид натрия (галит / соль)</option>
+            <option value="cacl2">Хлорид кальция (CaCl₂)</option>
+            <option value="mgcl2">Хлорид магния (бишофит)</option>
+            <option value="formate">Формиаты и ацетаты (бесхлорные)</option>
+            <option value="stone">Мраморная / гранитная крошка / песок</option>
+            <option value="urea">Карбамид (мочевина)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fPack">6. Фасовка и объём</label>
+          <select id="fPack" onchange="filterCatalog()">
+            <option value="all">Любая фасовка</option>
+            <option value="small">Мелкая фасовка (5–10 кг)</option>
+            <option value="bags">Мешки (20–50 кг)</option>
+            <option value="bulk">Биг-бэги (500–1000 кг) и налив</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters-footer">
+        <span id="catalogCount" style="font-size: 0.9rem; font-weight: 600; color: var(--muted);">Показано: 0 материалов</span>
+        <button class="btn-reset" onclick="resetFilters()">Сбросить все фильтры</button>
+      </div>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </section>
+
+  <!-- ПАМЯТКА ПЕШЕХОДАМ -->
+  <section id="safety" class="section">
+    <div class="card">
+      <h2 style="margin-bottom: 8px;">Памятка безопасности в гололёд</h2>
+      <p style="color: var(--muted); margin-bottom: 16px;">Простые правила для жителей Хабаровска в период ноябрьских и мартовских перепадов температур.</p>
+      <ul class="info-list">
+        <li><strong>Выбирайте правильную обувь.</strong> Подошва должна быть рельефной, из мягкой резины или термоэластопласта. Откажитесь от каблуков и гладкой пластиковой подошвы в дни оттепели.</li>
+        <li><strong>Используйте «походку пингвина».</strong> Наступайте на всю подошву, слегка согните колени и не держите руки в карманах — это помогает сохранить равновесие.</li>
+        <li><strong>Будьте внимательны на лестницах и пандусах.</strong> Всегда держитесь за поручни, даже если ступени кажутся сухими — тонкая ледяная плёнка часто незаметна.</li>
+        <li><strong>Не перебегайте дорогу.</strong> Тормозной путь автомобиля на зимнем накате увеличивается в 3–5 раз. Убедитесь, что водитель вас видит и начал торможение.</li>
+        <li><strong>Обходите участки под крышами.</strong> При колебаниях температуры около 0 °C возможен сход снега и падение сосулек.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- О ПРОЕКТЕ -->
+  <section id="about" class="section">
+    <div class="card" style="margin-bottom: 20px;">
+      <h2 style="margin-bottom: 8px;">О проекте и нормативная база</h2>
+      <p style="color: var(--muted); margin-bottom: 14px;">Студенческий информационный проект (Группа 24, Хабаровск, 2026).</p>
+      <h3>Цель и назначение продукта</h3>
+      <p style="margin-bottom: 12px;">Сайт создан в рамках учебного проектного курса по теме <strong>«Борьба с зимней скользкостью на автомобильных дорогах и тротуарах»</strong>. Продукт предназначен для управляющих компаний, ТСЖ, подрядчиков и жителей, чтобы упростить выбор противогололёдных материалов без необходимости изучать сложные технические регламенты.</p>
+      <p>Проект является некоммерческим, не рекламирует конкретных производителей и не требует регистрации.</p>
+    </div>
+
+    <div class="card">
+      <h3>Источники и справочные материалы</h3>
+      <ul class="info-list">
+        <li><strong>ГОСТ 33387-2015</strong> «Дороги автомобильные общего пользования. Противогололёдные материалы. Технические требования».</li>
+        <li><strong>ГОСТ Р 50597-2017</strong> «Дороги автомобильные и улицы. Требования к эксплуатационному состоянию, допустимому по условиям обеспечения безопасности дорожного движения».</li>
+        <li><strong>Новый национальный стандарт РФ на ПГМ</strong> (утверждён Росстандартом, срок введения — с 1 октября 2026 года).</li>
+        <li>Сводные справочные данные о рабочих температурах хлоридов, формиатов, ацетатов и фрикционных материалов.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Учебный проектный курс • Группа 24 • Хабаровск, 2026 • Справочно-информационный прототип (MVP)
+</footer>
+
+<script>
+  // База данных реагентов (вынесена отдельно от логики отображения)
+  const REAGENTS_DB = [
+    {
+      id: "nacl",
+      name: "Техническая соль (галит, NaCl)",
+      principle: "chemical",
+      principleLabel: "Химический",
+      tempLimit: -15,
+      tempLabel: "до −10…−15 °C",
+      state: "solid",
+      stateLabel: "Твёрдый (кристаллы / гранулы)",
+      places: ["roads"],
+      component: "nacl",
+      packs: ["bags", "bulk"],
+      packLabel: "Мешки 25–50 кг, биг-бэги 1000 кг",
+      safeTile: false,
+      safeAnimals: false,
+      pros: "Минимальная цена, высокая доступность, привычна для коммунальных служб.",
+      cons: "Не работает ниже −15 °C, вызывает коррозию авто, разрушает плитку и вредит газонам."
+    },
+    {
+      id: "wetted_nacl",
+      name: "Смоченная соль (рассол NaCl + CaCl₂)",
+      principle: "chemical",
+      principleLabel: "Химический",
+      tempLimit: -20,
+      tempLabel: "до −15…−20 °C",
+      state: "wetted",
+      stateLabel: "Увлажнённый состав",
+      places: ["roads", "sidewalks"],
+      component: "nacl",
+      packs: ["bulk"],
+      packLabel: "Приготовление в спецтехнике / налив + мешки",
+      safeTile: false,
+      safeAnimals: false,
+      pros: "Мгновенный старт реакции даже в сухой мороз, не сдувается ветром с дороги, экономичнее сухой соли.",
+      cons: "Требует оборудования для смачивания, содержит хлориды."
+    },
+    {
+      id: "liquid_chloride",
+      name: "Жидкий противогололёдный раствор (ХКМ / рассол)",
+      principle: "chemical",
+      principleLabel: "Химический",
+      tempLimit: -25,
+      tempLabel: "до −20…−25 °C",
+      state: "liquid",
+      stateLabel: "Жидкий (раствор)",
+      places: ["roads", "sidewalks"],
+      component: "cacl2",
+      packs: ["bulk"],
+      packLabel: "Канистры 20 л, еврокубы 1000 л, налив",
+      safeTile: false,
+      safeAnimals: false,
+      pros: "Идеален для профилактической обработки до снегопада и работы в сухой мороз, не пылит.",
+      cons: "Не подходит для толстого слоя льда (разбавляется талой водой и замерзает)."
+    },
+    {
+      id: "cacl2",
+      name: "Хлористый кальций (CaCl₂, гранулы / чешуйки)",
+      principle: "chemical",
+      principleLabel: "Химический",
+      tempLimit: -30,
+      tempLabel: "до −25…−30 °C",
+      state: "solid",
+      stateLabel: "Твёрдый (гранулы / чешуйки)",
+      places: ["roads", "sidewalks"],
+      component: "cacl2",
+      packs: ["small", "bags", "bulk"],
+      packLabel: "Вёдра 5–10 кг, мешки 25 кг, биг-бэги",
+      safeTile: false,
+      safeAnimals: false,
+      pros: "Выделяет тепло при растворении, очень быстро плавит лёд даже в сильный мороз.",
+      cons: "Дороже технической соли; при передозировке оставляет маслянистую влажную плёнку."
+    },
+    {
+      id: "mgcl2",
+      name: "Хлористый магний (бишофит, MgCl₂)",
+      principle: "chemical",
+      principleLabel: "Химический",
+      tempLimit: -25,
+      tempLabel: "до −20…−25 °C",
+      state: "solid",
+      stateLabel: "Твёрдый (чешуйки / гранулы)",
+      places: ["sidewalks", "tile"],
+      component: "mgcl2",
+      packs: ["small", "bags", "bulk"],
+      packLabel: "Пакеты 5–10 кг, мешки 25 кг, биг-бэги",
+      safeTile: true,
+      safeAnimals: false,
+      pros: "Меньше коррозионная активность по сравнению с NaCl, бережнее относится к бетону и плитке.",
+      cons: "Дороже соли, при температурах ниже −25 °C эффективность снижается."
+    },
+    {
+      id: "formate",
+      name: "Формиаты и ацетаты (бесхлорные реагенты)",
+      principle: "chemical",
+      principleLabel: "Химический",
+      tempLimit: -30,
+      tempLabel: "до −25…−35 °C",
+      state: "solid",
+      stateLabel: "Твёрдый / жидкий",
+      places: ["sidewalks", "tile", "parks"],
+      component: "formate",
+      packs: ["small", "bags"],
+      packLabel: "Пакеты/вёдра 5–10 кг, мешки 20–25 кг",
+      safeTile: true,
+      safeAnimals: true,
+      pros: "Экологичны, не содержат хлора, безопасны для плитки, бетона, обуви, почв и лап животных.",
+      cons: "Высокая стоимость и ограниченная доступность в рознице."
+    },
+    {
+      id: "granite_marble",
+      name: "Гранитная или мраморная крошка (фракция 2–5 мм)",
+      principle: "friction",
+      principleLabel: "Фрикционный (абразив)",
+      tempLimit: -50,
+      tempLabel: "Любой мороз (не плавит лёд)",
+      state: "solid",
+      stateLabel: "Твёрдый (каменная крошка)",
+      places: ["sidewalks", "tile", "parks"],
+      component: "stone",
+      packs: ["small", "bags", "bulk"],
+      packLabel: "Мешки 10–25 кг, биг-бэги 1000 кг",
+      safeTile: true,
+      safeAnimals: true,
+      pros: "Мгновенное сцепление при любой температуре, полностью безопасно для животных, растений и плитки.",
+      cons: "Не плавит лёд, требует обязательной уборки весной, чтобы не забивать ливневую канализацию."
+    },
+    {
+      id: "combo_mix",
+      name: "Комбинированный состав (мраморная крошка + формиат / MgCl₂)",
+      principle: "combined",
+      principleLabel: "Комбинированный",
+      tempLimit: -25,
+      tempLabel: "до −20…−25 °C",
+      state: "solid",
+      stateLabel: "Твёрдый (смесь гранул и крошки)",
+      places: ["sidewalks", "tile", "parks"],
+      component: "mgcl2",
+      packs: ["small", "bags"],
+      packLabel: "Вёдра 5–10 кг, мешки 20–25 кг",
+      safeTile: true,
+      safeAnimals: true,
+      pros: "Сразу убирает скольжение за счёт крошки и постепенно подплавляет ледяную корку.",
+      cons: "Выше цена, весной остаётся минеральный осадок крошки."
+    },
+    {
+      id: "urea",
+      name: "Карбамид (мочевина)",
+      principle: "chemical",
+      principleLabel: "Химический",
+      tempLimit: -10,
+      tempLabel: "до −7…−10 °C",
+      state: "solid",
+      stateLabel: "Твёрдый (гранулы)",
+      places: ["sidewalks", "tile"],
+      component: "urea",
+      packs: ["bags"],
+      packLabel: "Мешки 25–50 кг",
+      safeTile: true,
+      safeAnimals: false,
+      pros: "Практически не вызывает коррозии металла, подходит для мостов и стальных лестниц.",
+      cons: "Работает только при слабом морозе, перегружает водоёмы соединениями азота."
+    }
+  ];
+
+  // Навигация между вкладками
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === id);
+    });
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Логика калькулятора подбора
+  function calculateReagent() {
+    const temp = parseFloat(document.getElementById('tempInput').value);
+    const humidity = document.getElementById('humidityInput').value;
+    const precip = document.getElementById('precipInput').value;
+    const actionReq = document.getElementById('actionReqInput').value;
+    const obj = document.getElementById('objectInput').value;
+    const surface = document.getElementById('surfaceInput').value;
+    const priority = document.getElementById('priorityInput').value;
+    const ecoNear = document.getElementById('ecoCheck').checked;
+
+    if (isNaN(temp)) {
+      alert("Пожалуйста, введите корректную температуру.");
+      return;
+    }
+
+    let mainTitle = "";
+    let mainDesc = "";
+    let altTitle = "";
+    let altDesc = "";
+    let avoidTitle = "";
+    let avoidDesc = "";
+    let packDesc = "";
+    let warnings = [];
+
+    const isDelicateSurface = (surface === "tile" || surface === "stone" || surface === "concrete");
+    const isEcoStrict = (ecoNear || obj === "park" || priority === "eco");
+
+    // 1. Определение основного и альтернативного варианта
+    if (actionReq === "grip" || temp < -30) {
+      mainTitle = "Гранитная или мраморная крошка (фракция 2–5 мм)";
+      mainDesc = "Обеспечивает мгновенное сцепление даже в экстремальный мороз без образования слякоти и луж.";
+      altTitle = temp >= -30 ? "Комбинированный состав (крошка + формиат / CaCl₂)" : "Механическая уборка + речной песок";
+      altDesc = temp >= -30 ? "Если нужно дополнительно разрыхлить ледяную корку." : "При температуре ниже −30 °C химические реагенты практически теряют активность.";
+      avoidTitle = "Чистая техническая соль (NaCl) и карбамид";
+      avoidDesc = "Не плавят лёд при таких условиях и создают лишнее загрязнение.";
+    } else if (precip === "prevent") {
+      if (isEcoStrict || isDelicateSurface) {
+        mainTitle = "Жидкий раствор формиатов или хлористого магния (MgCl₂)";
+        mainDesc = "Создаёт защитную плёнку до начала снегопада, не даёт льду примёрзнуть к плитке или бетону.";
+        altTitle = "Увлажнённый комбинированный реагент";
+        altDesc = "Подойдёт при отсутствии распылителя жидких составов.";
+      } else {
+        mainTitle = "Жидкий раствор хлоридов (рассол NaCl / CaCl₂)";
+        mainDesc = "Оптимально для профилактики перед осадками и при сухом морозе — сразу начинает работать без ожидания растворения гранул.";
+        altTitle = "Смоченная техническая соль (при температуре выше −15 °C)";
+        altDesc = "Экономичный вариант для проезжей части.";
+      }
+      avoidTitle = "Сухой песок и крупный щебень";
+      avoidDesc = "До выпадения осадков абразив быстро сдувается ветром и сметается колёсами.";
+    } else if (isEcoStrict || isDelicateSurface) {
+      // Щадящий / экологичный контур
+      if (temp >= -20) {
+        mainTitle = actionReq === "combo"
+          ? "Комбинированный состав (мраморная крошка + хлористый магний / формиат)"
+          : "Хлористый магний (бишофит, MgCl₂) или бесхлорные формиаты";
+        mainDesc = "Бережно воздействует на плитку, бетон, обувь и лапы животных, эффективно работая в диапазоне до −20 °C.";
+        altTitle = "Мраморная крошка (фракция 2–5 мм)";
+        altDesc = "Полностью нейтральный фрикционный материал для парков и дворовых дорожек.";
+      } else {
+        mainTitle = "Бесхлорные формиаты / ацетаты (до −30 °C)";
+        mainDesc = "Единственный химический класс, сочетающий морозостойкость до −30 °C и безопасность для плитки и природы.";
+        altTitle = "Гранитная или мраморная крошка";
+        altDesc = "Бюджетная и экологичная замена при сильном морозе.";
+      }
+      avoidTitle = "Техническая соль (NaCl) и песко-соляная смесь";
+      avoidDesc = "Вызывает высолы и разрушение плитки/свежего бетона, обжигает лапы животных и засаливает почву.";
+    } else {
+      // Стандартный контур (асфальт, дороги, дворы без строгих ограничений)
+      if (temp > -5) {
+        if (priority === "speed" || actionReq === "combo") {
+          mainTitle = "Смесь NaCl + CaCl₂ или комбинированный реагент";
+          mainDesc = "Быстро запускает плавление при переходе через 0 °C и улучшает сцепление.";
+          altTitle = "Техническая соль (галит, NaCl)";
+          altDesc = "Самый экономичный базовый вариант при температуре до −5 °C.";
+        } else {
+          mainTitle = "Техническая соль (галит, NaCl)";
+          mainDesc = "Наиболее доступный и недорогой реагент для слабого мороза (выше −5 °C).";
+          altTitle = "Смоченная соль или песко-соляная смесь";
+          altDesc = "Для участков с повышенным требованием к сцеплению.";
+        }
+        avoidTitle = "Чистый хлористый кальций в высокой дозировке";
+        avoidDesc = "При слабом минусе избыток CaCl₂ образует скользкую влажную плёнку и неоправданно дорог.";
+      } else if (temp >= -15) {
+        mainTitle = humidity === "dry"
+          ? "Увлажнённая соль или смесь NaCl + CaCl₂"
+          : "Многокомпонентный состав (NaCl + CaCl₂ / MgCl₂)";
+        mainDesc = "Добавка хлоридов кальция или магния ускоряет реакцию при температуре от −5 до −15 °C.";
+        altTitle = "Хлористый магний (бишофит) или песко-соляная смесь";
+        altDesc = "Подходит для дворовых проездов и парковок.";
+        avoidTitle = "Карбамид (мочевина)";
+        avoidDesc = "Ниже −10 °C карбамид перестаёт плавить лёд.";
+      } else {
+        // от -15 до -30
+        mainTitle = "Хлористый кальций (CaCl₂, гранулы/чешуйки)";
+        mainDesc = "Выделяет тепло при контакте со льдом и уверенно работает при хабаровских морозах до −25…−30 °C.";
+        altTitle = "Комбинированный состав (CaCl₂ + гранитная крошка)";
+        altDesc = "Обеспечивает сцепление в первые минуты до полного проплавления корки.";
+        avoidTitle = "Чистая техническая соль (NaCl) и карбамид";
+        avoidDesc = "При температуре ниже −15 °C техническая соль практически не плавит лёд — деньги будут потрачены впустую.";
+      }
+    }
+
+    // 2. Рекомендация по фасовке
+    if (obj === "road") {
+      packDesc = "Для автомобильных дорог и подрядчиков оптимальны <strong>биг-бэги (500–1000 кг)</strong> или <strong>налив в еврокубы</strong> (для жидких составов) под механизированное распределение.";
+    } else if (obj === "yard" || obj === "sidewalk") {
+      packDesc = "Для ТСЖ, УК и обслуживания дворов удобнее всего <strong>мешки по 25–50 кг</strong> (удобно хранить на складе и дозировать вручную или тележкой).";
+    } else {
+      packDesc = "Для крыльца, лестниц, парковых дорожек и частного использования подойдёт <strong>мелкая фасовка (пакеты или вёдра 5–10 кг)</strong> с ручкой/дозатором.";
+    }
+
+    // 3. Технологические предупреждения
+    if (precip === "snow" || precip === "packed") {
+      warnings.push("Сначала выполните механическую уборку рыхлого снега — сыпать реагент поверх сугроба неэффективно (получится снежная каша).");
+    }
+    if (humidity === "dry") {
+      warnings.push("В сухой мороз твёрдым гранулам нужно больше времени для запуска реакции — лучше использовать увлажнённые составы или мелкую фракцию.");
+    }
+    if (obj === "stairs") {
+      warnings.push("На лестницах и пандусах обязателен абразивный компонент (крошка) и уборка образовавшейся влажной плёнки через 20–40 минут.");
+    }
+    if (ecoNear) {
+      warnings.push("Рядом зелёные зоны или ливнёвки: не сгребайте отработанный солевой снег на газоны и под деревья.");
+    }
+    if (warnings.length === 0) {
+      warnings.push("Соблюдайте норму расхода по инструкции производителя; после разрыхления льда сметите остатки с покрытия.");
+    }
+
+    // Вывод на экран
+    document.getElementById('resMainTitle').textContent = mainTitle;
+    document.getElementById('resMainDesc').textContent = mainDesc;
+    document.getElementById('resAltTitle').textContent = altTitle;
+    document.getElementById('resAltDesc').textContent = altDesc;
+    document.getElementById('resAvoidTitle').textContent = avoidTitle;
+    document.getElementById('resAvoidDesc').textContent = avoidDesc;
+    document.getElementById('resPackDesc').innerHTML = packDesc;
+    document.getElementById('resWarnDesc').innerHTML = warnings.map(w => "• " + w).join("<br>");
+  }
+
+  // Фильтрация каталога
+  function renderCatalog(items) {
+    const grid = document.getElementById('catalogGrid');
+    const countEl = document.getElementById('catalogCount');
+    countEl.textContent = `Показано: ${items.length} из ${REAGENTS_DB.length}`;
+
+    if (items.length === 0) {
+      grid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center; padding: 32px;">
+        <h3>Ничего не найдено</h3>
+        <p style="margin-bottom: 14px;">По выбранной комбинации фильтров материалов нет. Попробуйте ослабить условия поиска.</p>
+        <button class="btn-reset" onclick="resetFilters()">Сбросить фильтры</button>
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = items.map(item => `
+      <div class="reagent-card">
+        <div>
+          <div class="tag-row">
+            <span class="badge">${item.principleLabel}</span>
+            <span class="badge badge-temp">${item.tempLabel}</span>
+            ${item.safeAnimals ? '<span class="badge badge-eco">Эко / животные</span>' : ''}
+          </div>
+          <h4>${item.name}</h4>
+          <div class="reagent-meta">Форма: ${item.stateLabel}</div>
+          <ul class="reagent-list">
+            <li><strong>Плюсы:</strong> ${item.pros}</li>
+            <li><strong>Минусы:</strong> ${item.cons}</li>
+          </ul>
+        </div>
+        <div class="pack-footer">
+          <strong>Фасовка:</strong> ${item.packLabel}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterCatalog() {
+    const principle = document.getElementById('fPrinciple').value;
+    const temp = document.getElementById('fTemp').value;
+    const state = document.getElementById('fState').value;
+    const place = document.getElementById('fPlace').value;
+    const component = document.getElementById('fComponent').value;
+    const pack = document.getElementById('fPack').value;
+
+    const filtered = REAGENTS_DB.filter(item => {
+      if (principle !== "all" && item.principle !== principle) return false;
+
+      if (temp !== "all") {
+        if (temp === "any" && item.principle !== "friction") return false;
+        if (temp === "-15" && item.tempLimit > -10) return false;
+        if (temp === "-25" && item.tempLimit > -20) return false;
+        if (temp === "-30" && item.tempLimit > -30) return false;
+      }
+
+      if (state !== "all" && item.state !== state) return false;
+      if (place !== "all" && !item.places.includes(place)) return false;
+      if (component !== "all" && item.component !== component) return false;
+      if (pack !== "all" && !item.packs.includes(pack)) return false;
+
+      return true;
+    });
+
+    renderCatalog(filtered);
+  }
+
+  function resetFilters() {
+    document.getElementById('fPrinciple').value = "all";
+    document.getElementById('fTemp').value = "all";
+    document.getElementById('fState').value = "all";
+    document.getElementById('fPlace').value = "all";
+    document.getElementById('fComponent').value = "all";
+    document.getElementById('fPack').value = "all";
+    document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+    filterCatalog();
+  }
+
+  function applyPreset(preset) {
+    resetFilters();
+    const chip = document.querySelector(`.preset-chip[data-preset="${preset}"]`);
+    if (chip) chip.classList.add('active');
+
+    if (preset === "tile") {
+      document.getElementById('fPlace').value = "tile";
+    } else if (preset === "animals") {
+      document.getElementById('fPlace').value = "parks";
+    } else if (preset === "frost30") {
+      document.getElementById('fTemp').value = "-30";
+    } else if (preset === "b2b") {
+      document.getElementById('fPack').value = "bulk";
+    } else if (preset === "grip") {
+      document.getElementById('fPrinciple').value = "friction";
+    }
+    filterCatalog();
+  }
+
+  // Инициализация каталога при загрузке
+  renderCatalog(REAGENTS_DB);
+</script>
+
+</body>
+</html>
